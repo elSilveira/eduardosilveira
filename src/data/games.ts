@@ -22,7 +22,7 @@ export const games: Game[] = [
     playUrl: 'flybird/',
     image: 'games/vida-de-passaro.jpg',
     imageAlt: 'Title screen of Vida de Pássaro',
-    language: 'In Portuguese',
+    language: 'In English and Portuguese',
     tags: ['WebGL2', 'JavaScript', 'No engine'],
   },
   {

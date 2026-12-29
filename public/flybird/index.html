@@ -2,15 +2,20 @@
 <html lang="pt-BR" prefix="og: https://ogp.me/ns#">
 <head>
 <meta charset="utf-8">
+<script>try{let e;try{e=localStorage.getItem('vdp-idioma')}catch{}const n=(navigator.languages&&navigator.languages[0]||navigator.language||'pt').toLowerCase();if((e?e==='en':!n.startsWith('pt'))&&!/bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp|lighthouse/i.test(navigator.userAgent))location.replace('en/'+location.search+location.hash)}catch{}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>Vida de Pássaro: jogo de voo 3D grátis no navegador</title>
 <meta name="description" content="Viva a vida de 23 aves, da pomba à águia, cada uma com sua missão. Jogo 3D grátis em português, direto no navegador: sem baixar nada e sem cadastro.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="author" content="Eduardo Luiz da Silveira">
 <link rel="canonical" href="https://elsilveira.github.io/eduardosilveira/flybird/">
+<link rel="alternate" hreflang="pt-BR" href="https://elsilveira.github.io/eduardosilveira/flybird/">
+<link rel="alternate" hreflang="en" href="https://elsilveira.github.io/eduardosilveira/flybird/en/">
+<link rel="alternate" hreflang="x-default" href="https://elsilveira.github.io/eduardosilveira/flybird/en/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Vida de Pássaro">
 <meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
 <meta property="og:title" content="Vida de Pássaro: jogo de voo 3D grátis no navegador">
 <meta property="og:description" content="Viva a vida de 23 aves, da pomba à águia, cada uma com sua missão. Jogo 3D grátis em português, direto no navegador: sem baixar nada e sem cadastro.">
 <meta property="og:url" content="https://elsilveira.github.io/eduardosilveira/flybird/">
@@ -27,8 +32,10 @@
 <meta name="theme-color" content="#0d211f">
 <link rel="icon" type="image/png" sizes="192x192" href="icone.png">
 <link rel="apple-touch-icon" href="icone.png">
-<link rel="preload" as="script" href="jogo.js?v=fe35cb63dd">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"name":"Vida de Pássaro","alternateName":"Flybird","url":"https://elsilveira.github.io/eduardosilveira/flybird/","image":"https://elsilveira.github.io/eduardosilveira/games/vida-de-passaro.jpg","description":"Viva a vida de 23 aves, da pomba à águia, cada uma com sua missão. Jogo 3D grátis em português, direto no navegador: sem baixar nada e sem cadastro.","inLanguage":"pt-BR","genre":["Simulação","Aventura"],"gamePlatform":"Navegador","applicationCategory":"GameApplication","operatingSystem":"Qualquer","browserRequirements":"Requer WebGL2","playMode":"SinglePlayer","isAccessibleForFree":true,"offers":{"@type":"Offer","price":0,"priceCurrency":"BRL"},"author":{"@type":"Person","name":"Eduardo Luiz da Silveira","url":"https://elsilveira.github.io/eduardosilveira/"}}</script>
+<link rel="preload" as="script" href="base.js?v=441816c1d5">
+<link rel="preload" as="script" href="som-pt.js?v=74e9a7815a">
+<link rel="preload" as="script" href="jogo-pt.js?v=d9a476a40f">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"name":"Vida de Pássaro","alternateName":["Flybird","Bird Life"],"url":"https://elsilveira.github.io/eduardosilveira/flybird/","image":"https://elsilveira.github.io/eduardosilveira/games/vida-de-passaro.jpg","description":"Viva a vida de 23 aves, da pomba à águia, cada uma com sua missão. Jogo 3D grátis em português, direto no navegador: sem baixar nada e sem cadastro.","inLanguage":"pt-BR","genre":["Simulação","Aventura"],"gamePlatform":"Navegador","applicationCategory":"GameApplication","operatingSystem":"Qualquer","browserRequirements":"Requer WebGL2","playMode":"SinglePlayer","isAccessibleForFree":true,"offers":{"@type":"Offer","price":0,"priceCurrency":"BRL"},"author":{"@type":"Person","name":"Eduardo Luiz da Silveira","url":"https://elsilveira.github.io/eduardosilveira/"}}</script>
 <style>
 
 :root{--ink:#0d211f;--ink2:#17332f;--pa:#f3f0dc;--sun:#ffd23e;--hot:#ff6a3d;--ave:#ffd23e;--sh:0 0 2px rgba(5,16,18,.95),0 1px 3px rgba(5,16,18,.95),0 0 12px rgba(5,16,18,.6);--dsp:Bahnschrift,"DIN Alternate","Avenir Next Condensed","Roboto Condensed","Arial Narrow",system-ui,sans-serif;--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
@@ -155,14 +162,17 @@ kbd{display:inline-block;min-width:1.7em;padding:.12em .42em .1em;border-radius:
 .cred{margin-top:14px;font-size:13px;line-height:1.45;opacity:.72;max-width:62ch}
 
 
-#sobre{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:8vw;color:#f3f0dc;background:#0d211f;font:500 18px/1.5 var(--dsp)}#sobre h1{margin:0;font-size:clamp(36px,7vw,72px);line-height:1;text-transform:uppercase}#sobre p{margin:0;max-width:36em}#carga{color:#ffd23e}
+#sobre{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:8vw;color:#f3f0dc;background:#0d211f;font:500 18px/1.5 var(--dsp)}#sobre h1{margin:0;font-size:clamp(36px,7vw,72px);line-height:1;text-transform:uppercase}#sobre p{margin:0;max-width:36em}#carga{color:#ffd23e}#sobre a{color:inherit}
 </style>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-BN2ZRSGRV4');if(/(^|\.)github\.io$/.test(location.hostname)){const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-BN2ZRSGRV4';document.head.appendChild(s)}</script>
 </head>
 <body><canvas id="c"></canvas><div id="ui"></div>
-<main id="sobre"><h1>Vida de Pássaro</h1><p>Viva a vida de 23 aves, da pomba à águia, cada uma com sua missão. Jogo 3D grátis em português, direto no navegador: sem baixar nada e sem cadastro.</p><p>Voe com pomba, maritaca, beija-flor, coruja, urubu, albatroz e outras aves por uma cidade com praia, floresta, montanha e ilhas.</p><p id="carga" role="status">Carregando o jogo…</p><noscript><p>Este jogo precisa de JavaScript para funcionar.</p></noscript></main>
-<script src="jogo.js?v=fe35cb63dd" onload="document.getElementById('sobre').remove()" onerror="document.getElementById('carga').textContent='Não deu para carregar o jogo. Confira a conexão e recarregue a página.'"></script>
-<script>try{const ev=(n,d)=>{try{const b=G.state.bird||{};gtag('event',n,{game:'vida-de-passaro',level_name:b.name||'',...d})}catch{}};
+<main id="sobre"><h1>Vida de Pássaro</h1><p>Viva a vida de 23 aves, da pomba à águia, cada uma com sua missão. Jogo 3D grátis em português, direto no navegador: sem baixar nada e sem cadastro.</p><p>Voe com pomba, maritaca, beija-flor, coruja, urubu, albatroz e outras aves por uma cidade com praia, floresta, montanha e ilhas.</p><p id="carga" role="status">Carregando o jogo…</p><p><a href="en/" hreflang="en" lang="en">Play in English</a></p><noscript><p>Este jogo precisa de JavaScript para funcionar.</p></noscript></main>
+<script>window.IDIOMAS={pt:'./',en:'en/'};window.FALHA=()=>{const e=document.getElementById('carga');if(e)e.textContent='Não deu para carregar o jogo. Confira a conexão e recarregue a página.'}</script>
+<script src="base.js?v=441816c1d5" onerror="FALHA()"></script>
+<script src="som-pt.js?v=74e9a7815a" onerror="FALHA()"></script>
+<script src="jogo-pt.js?v=d9a476a40f" onerror="FALHA()" onload="if(window.G&&G.main)document.getElementById('sobre').remove()"></script>
+<script>try{const ev=(n,d)=>{try{const b=G.state.bird||{};gtag('event',n,{game:'vida-de-passaro',game_language:'pt',level_name:b.name||'',...d})}catch{}};
 G.bus.on('start',d=>ev('level_start',{level:d.level}));
 G.bus.on('step',d=>ev('mission_step',{level:G.state.level,step:d.i+1}));
 G.bus.on('levelup',d=>ev('level_end',{level:d.level,success:true}));
