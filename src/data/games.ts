@@ -18,12 +18,12 @@ export const games: Game[] = [
     name: 'Vida de Pássaro',
     genre: '3D flight adventure',
     summary:
-      'Live the life of 23 birds, from city pigeon to eagle, each with its own missions and way of flying. The whole game ships as a single HTML file under 10 MB.',
+      'Live the life of 23 birds, from city pigeon to eagle, each with its own missions and way of flying. Everything, art and sound included, fits in under 10 MB.',
     playUrl: 'flybird/',
     image: 'games/vida-de-passaro.jpg',
     imageAlt: 'Title screen of Vida de Pássaro',
     language: 'In Portuguese',
-    tags: ['WebGL2', 'JavaScript', 'Single HTML file', 'No engine'],
+    tags: ['WebGL2', 'JavaScript', 'No engine'],
   },
   {
     slug: 'legends-of-eldruva',
