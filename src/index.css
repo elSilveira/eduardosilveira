@@ -120,6 +120,10 @@
   opacity: 1;
   transform: translateX(0);
 }
+/* Slide-in blocks start off-screen; keep them from widening the page on phones */
+section {
+  overflow-x: clip;
+}
 .animate-on-scroll-right {
   opacity: 0;
   transform: translateX(60px);
