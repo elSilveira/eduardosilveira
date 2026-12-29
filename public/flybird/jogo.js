@@ -5055,9 +5055,24 @@ H.update = (state, dt) => { S = state; if (!cv) return; clock += dt; H.pump(mode
     inp.poll = () => { if (main.hold || at !== stepId) { at = stepId; lastInput = raw(); } return lastInput; };
   };
   const call = (where, f) => { try { f(); return true; } catch (e) { fail(where, e); return false; } };
+  // telas de 120 Hz ou mais: desenha 1 a cada N atualizações, sempre com o mesmo intervalo (120 -> 60, 144 -> 72, 240 -> 60)
+  let tick = 0, tSum = 0, tN = 0, each1 = 1, nTick = 0;
+  const salta = now => {
+    const d = now - tick; tick = now; if (d > 0 && d < 50) { tSum += d; tN++; }
+    if (tN >= 60) { each1 = Math.max(1, Math.floor(1000 / 60 / (tSum / tN) + .08)); tSum = tN = 0; }
+    main.each = each1; return ++nTick % each1 !== 0;
+  };
+  // pausa: a cena está parada, então a última imagem fica na tela; redesenha 1 vez por segundo e logo após qualquer toque, tecla ou ajuste
+  let awake = 0, lastDraw = 0, wasPause = false;
+  for (const e of ['pointerdown', 'pointerup', 'keydown', 'wheel', 'input', 'change', 'resize', 'focus']) addEventListener(e, () => { awake = performance.now() + 500; }, { capture: true, passive: true });
+  const parado = (s, now) => {
+    const p = !!s && s.mode === 'pause'; if (p && !wasPause) awake = now + 2000; wasPause = p;
+    if (p && now > awake && now - lastDraw < 1000) return true; lastDraw = now; return false;
+  };
   const frame = now => {
     requestAnimationFrame(frame);
     if (main.hold) { last = now; return; }
+    if (salta(now)) return;
     let dt = (now - last) / 1000; last = now;
     if (!(dt > 0)) dt = STEP; if (dt > .25) dt = STEP;              // voltou de aba escondida ou travou
     avg += (dt - avg) * .05; main.frames++;
@@ -5074,7 +5089,7 @@ H.update = (state, dt) => { S = state; if (!cv) return; clock += dt; H.pump(mode
     }
     let held = 0;
     if (soft && snapStep === stepId && s && s.player) call('interp', () => { held = blend(s, a); });
-    if (s && G.render && G.render.frame) { const p = s.player, k = p && p.s, h = G.cam && G.cam.heroS || 1; if (p && h !== 1) p.s = (k ?? 1) * h; ok = call('render.frame', () => G.render.frame(s, soft ? dt : n * STEP)) && ok; if (p) p.s = k; }   // de longe, a ave é desenhada maior
+    if (s && G.render && G.render.frame && !parado(s, now)) { main.draws = (main.draws || 0) + 1; const p = s.player, k = p && p.s, h = G.cam && G.cam.heroS || 1; if (p && h !== 1) p.s = (k ?? 1) * h; ok = call('render.frame', () => G.render.frame(s, soft ? dt : n * STEP)) && ok; if (p) p.s = k; }   // de longe, a ave é desenhada maior
     if (s && G.hud && G.hud.update) ok = call('hud.update', () => G.hud.update(s, dt)) && ok;
     if (held) restore(s, held);
     streak = ok ? 0 : streak + 1; if (streak === 90) showBanner(true); else if (ok && banner) showBanner(false);
