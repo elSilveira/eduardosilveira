@@ -7,6 +7,7 @@ const navItems = [
   { label: 'Skills', href: '#skills' },
   { label: 'Experience', href: '#experience' },
   { label: 'Projects', href: '#projects' },
+  { label: 'Games', href: '#games' },
   { label: 'Education', href: '#education' },
   { label: 'Contact', href: '#contact' },
 ];
@@ -114,7 +115,7 @@ const Navbar = () => {
       {/* Mobile menu */}
       <div
         className={`md:hidden overflow-hidden transition-all duration-500 bg-background/95 backdrop-blur-xl border-b border-border ${
-          mobileOpen ? 'max-h-80 opacity-100' : 'max-h-0 opacity-0 border-transparent'
+          mobileOpen ? 'max-h-[26rem] opacity-100' : 'max-h-0 opacity-0 border-transparent'
         }`}
       >
         <div className="container py-4 space-y-1">
